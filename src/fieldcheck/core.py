@@ -2,7 +2,13 @@
 
 import math
 import numpy as np
-
+import logging
+logging.basicConfig(
+    level = logging.INFO,
+    format="%(levelname)s: %(message)s",
+    )
+logger = logging.getLogger(__name__)
+logger.info("Summarized %d jobs", 3)
 
 def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation."""
@@ -13,7 +19,7 @@ def ndvi_value(red, nir, quality):
     if red + nir == 0:
         value = float("nan")
     # additional queries
-    elif (quality != 0 or (not 0 < red < 1) or (not 0 < nir < 1)):
+    elif (quality != 0 or (not 0 <= red <= 1) or (not 0 <= nir <= 1)):
         value = float("nan")
     else:
         value = (nir - red) / (nir + red)
@@ -33,8 +39,10 @@ def ndvi(red, nir, quality):
     return np.array(result, dtype=float)
 
 
-def summarize(values):
+def summarize(values, debug_flag = False):
     """Lab 2: extract the script's filtering, counting, and mean calculation."""
+    if debug_flag:
+        breakpoint()
     values = np.asarray(values, dtype=float)
     if values.ndim != 1:
         raise ValueError("values must be 1-D")
@@ -49,13 +57,18 @@ def summarize(values):
         if math.isfinite(value):
             valid_values.append(value)
             
+    if debug_flag:
+        breakpoint()
+            
     n_total = len(values)
-    n_valid = sum(value != 0 for value in valid_values)
+    n_valid = int(sum(~np.isnan(value) for value in valid_values))
+    logger.info(f'{n_total} values provided. {n_valid} values are valid. {n_total - n_valid} counts are excluded.')
     if len(valid_values) == 0:
         mean_ndvi = None
     else:
         mean_ndvi = sum(valid_values) / len(valid_values)
         
+    #results = {'n_total': n_total, 'n_valid': n_valid, 'mean_ndvi': mean_ndvi}
     results = {'n_total': n_total, 'n_valid': n_valid, 'mean_ndvi': mean_ndvi}
     return results
 
