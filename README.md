@@ -32,7 +32,7 @@ All data are synthetic. Do not publish this teaching project.
 Discontinued legacy scripts are kept in ./archive folder
 
 # Scientific Application
-- How to apply the code
+- How to apply the code to generate output
 
 To run the ndvi calculation and obtain summary values on data stored in an applicable csv file and store the output as .json file, run
 uv run --locked fieldcheck <input_path>/<input_name>.csv --output <output_path>/<output_name>.json
@@ -48,6 +48,8 @@ uv run --locked python examples/compare_baseline.py
 uv run --locked pytest -q
 uv run --locked fieldcheck data/tiny.csv --output reports/baseline.json
 
-# Known defects affecting the calculation
+# Known defects affecting the calculation. Some defects may concern Software Architecture.
 
 Applicability queries / measurement range checks not properly implemented
+
+Here there can be more clarifications on what known defects there are
