@@ -55,3 +55,4 @@ uv run --locked fieldcheck data/tiny.csv --output reports/baseline.json
 Applicability queries / measurement range checks not properly implemented
 
 Here there can be more clarifications on what known defects there are
+
