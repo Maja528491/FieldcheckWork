@@ -54,7 +54,7 @@ def ndvi_value(red, nir, quality):
 
 def ndvi(red, nir, quality):
     """
-    NDVI calculation for a series of observation. Calculates ndvi from nir and red 
+    NDVI calculation for a series of observations. Calculates ndvi from nir and red 
     values.
     
     Parameters
