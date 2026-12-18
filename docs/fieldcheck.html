@@ -32,6 +32,12 @@
             <li>
                     <a class="function" href="#summarize">summarize</a>
             </li>
+            <li>
+                    <a class="function" href="#read_csv">read_csv</a>
+            </li>
+            <li>
+                    <a class="function" href="#main">main</a>
+            </li>
     </ul>
 
 
@@ -55,11 +61,22 @@ fieldcheck    </h1>
 
                         <label class="view-source-button" for="mod-fieldcheck-view-source"><span>View Source</span></label>
 
-                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos">1</span></a><span class="sd">"""Synthetic-data analysis for teaching."""</span>
-</span><span id="L-2"><a href="#L-2"><span class="linenos">2</span></a>
-</span><span id="L-3"><a href="#L-3"><span class="linenos">3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndvi</span><span class="p">,</span> <span class="n">ndvi_value</span><span class="p">,</span> <span class="n">summarize</span>
-</span><span id="L-4"><a href="#L-4"><span class="linenos">4</span></a>
-</span><span id="L-5"><a href="#L-5"><span class="linenos">5</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ndvi"</span><span class="p">,</span> <span class="s2">"ndvi_value"</span><span class="p">,</span> <span class="s2">"summarize"</span><span class="p">]</span>
+                        <div class="pdoc-code codehilite"><pre><span></span><span id="L-1"><a href="#L-1"><span class="linenos"> 1</span></a><span class="sd">"""Synthetic-data analysis for teaching."""</span>
+</span><span id="L-2"><a href="#L-2"><span class="linenos"> 2</span></a>
+</span><span id="L-3"><a href="#L-3"><span class="linenos"> 3</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndvi</span><span class="p">,</span> <span class="n">ndvi_value</span><span class="p">,</span> <span class="n">summarize</span>
+</span><span id="L-4"><a href="#L-4"><span class="linenos"> 4</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.io</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_csv</span>
+</span><span id="L-5"><a href="#L-5"><span class="linenos"> 5</span></a><span class="kn">from</span><span class="w"> </span><span class="nn">.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+</span><span id="L-6"><a href="#L-6"><span class="linenos"> 6</span></a>
+</span><span id="L-7"><a href="#L-7"><span class="linenos"> 7</span></a><span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ndvi"</span><span class="p">,</span> <span class="s2">"ndvi_value"</span><span class="p">,</span> <span class="s2">"summarize"</span><span class="p">,</span> <span class="s2">"read_csv"</span><span class="p">,</span> <span class="s2">"main"</span><span class="p">]</span>
+</span><span id="L-8"><a href="#L-8"><span class="linenos"> 8</span></a>
+</span><span id="L-9"><a href="#L-9"><span class="linenos"> 9</span></a>
+</span><span id="L-10"><a href="#L-10"><span class="linenos">10</span></a><span class="c1"># =============================================================================</span>
+</span><span id="L-11"><a href="#L-11"><span class="linenos">11</span></a><span class="c1"># import core</span>
+</span><span id="L-12"><a href="#L-12"><span class="linenos">12</span></a><span class="c1"># import io</span>
+</span><span id="L-13"><a href="#L-13"><span class="linenos">13</span></a><span class="c1"># import cli</span>
+</span><span id="L-14"><a href="#L-14"><span class="linenos">14</span></a><span class="c1"># </span>
+</span><span id="L-15"><a href="#L-15"><span class="linenos">15</span></a><span class="c1"># __all__ = ["core.ndvi", "core.ndvi_value", "core.summarize", "io.read_csv", "cli.main"]</span>
+</span><span id="L-16"><a href="#L-16"><span class="linenos">16</span></a><span class="c1"># =============================================================================</span>
 </span></pre></div>
 
 
@@ -77,7 +94,7 @@ fieldcheck    </h1>
     <a class="headerlink" href="#ndvi"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="ndvi-56"><a href="#ndvi-56"><span class="linenos">56</span></a><span class="k">def</span><span class="w"> </span><span class="nf">ndvi</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">nir</span><span class="p">,</span> <span class="n">quality</span><span class="p">):</span>
 </span><span id="ndvi-57"><a href="#ndvi-57"><span class="linenos">57</span></a><span class="w">    </span><span class="sd">"""</span>
-</span><span id="ndvi-58"><a href="#ndvi-58"><span class="linenos">58</span></a><span class="sd">    NDVI calculation for a series of observation. Calculates ndvi from nir and red </span>
+</span><span id="ndvi-58"><a href="#ndvi-58"><span class="linenos">58</span></a><span class="sd">    NDVI calculation for a series of observations. Calculates ndvi from nir and red </span>
 </span><span id="ndvi-59"><a href="#ndvi-59"><span class="linenos">59</span></a><span class="sd">    values.</span>
 </span><span id="ndvi-60"><a href="#ndvi-60"><span class="linenos">60</span></a><span class="sd">    </span>
 </span><span id="ndvi-61"><a href="#ndvi-61"><span class="linenos">61</span></a><span class="sd">    Parameters</span>
@@ -112,7 +129,7 @@ fieldcheck    </h1>
 </span></pre></div>
 
 
-            <div class="docstring"><p>NDVI calculation for a series of observation. Calculates ndvi from nir and red 
+            <div class="docstring"><p>NDVI calculation for a series of observations. Calculates ndvi from nir and red 
 values.</p>
 
 <h6 id="parameters">Parameters</h6>
@@ -317,6 +334,192 @@ mean ndvi value (mean_ndvi)</li>
 
 <ul>
 <li><strong>ValueError</strong>: if values array / list is not 1-dimensional</li>
+</ul>
+</div>
+
+
+                </section>
+                <section id="read_csv">
+                            <input id="read_csv-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">read_csv</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">path</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="read_csv-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#read_csv"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="read_csv-10"><a href="#read_csv-10"><span class="linenos">10</span></a><span class="k">def</span><span class="w"> </span><span class="nf">read_csv</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+</span><span id="read_csv-11"><a href="#read_csv-11"><span class="linenos">11</span></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="read_csv-12"><a href="#read_csv-12"><span class="linenos">12</span></a><span class="sd">    Read red,nir,quality columns; additional columns such as id are allowed.</span>
+</span><span id="read_csv-13"><a href="#read_csv-13"><span class="linenos">13</span></a><span class="sd">    </span>
+</span><span id="read_csv-14"><a href="#read_csv-14"><span class="linenos">14</span></a><span class="sd">    Parameters</span>
+</span><span id="read_csv-15"><a href="#read_csv-15"><span class="linenos">15</span></a><span class="sd">    ----------</span>
+</span><span id="read_csv-16"><a href="#read_csv-16"><span class="linenos">16</span></a><span class="sd">    path : Path</span>
+</span><span id="read_csv-17"><a href="#read_csv-17"><span class="linenos">17</span></a><span class="sd">        path to input data file</span>
+</span><span id="read_csv-18"><a href="#read_csv-18"><span class="linenos">18</span></a><span class="sd">    </span>
+</span><span id="read_csv-19"><a href="#read_csv-19"><span class="linenos">19</span></a><span class="sd">    Returns</span>
+</span><span id="read_csv-20"><a href="#read_csv-20"><span class="linenos">20</span></a><span class="sd">    -------</span>
+</span><span id="read_csv-21"><a href="#read_csv-21"><span class="linenos">21</span></a><span class="sd">    red : np.array</span>
+</span><span id="read_csv-22"><a href="#read_csv-22"><span class="linenos">22</span></a><span class="sd">        array of red photon count of pixel for each observation provided in </span>
+</span><span id="read_csv-23"><a href="#read_csv-23"><span class="linenos">23</span></a><span class="sd">        input data set</span>
+</span><span id="read_csv-24"><a href="#read_csv-24"><span class="linenos">24</span></a><span class="sd">    nir : np.array</span>
+</span><span id="read_csv-25"><a href="#read_csv-25"><span class="linenos">25</span></a><span class="sd">        array of near infra red photon count of pixel for each observation provided in </span>
+</span><span id="read_csv-26"><a href="#read_csv-26"><span class="linenos">26</span></a><span class="sd">        input data set</span>
+</span><span id="read_csv-27"><a href="#read_csv-27"><span class="linenos">27</span></a><span class="sd">    quality : np.array</span>
+</span><span id="read_csv-28"><a href="#read_csv-28"><span class="linenos">28</span></a><span class="sd">        array of quality indicator of pixel for each observation provided in </span>
+</span><span id="read_csv-29"><a href="#read_csv-29"><span class="linenos">29</span></a><span class="sd">        input data set</span>
+</span><span id="read_csv-30"><a href="#read_csv-30"><span class="linenos">30</span></a><span class="sd">        </span>
+</span><span id="read_csv-31"><a href="#read_csv-31"><span class="linenos">31</span></a><span class="sd">    Raises</span>
+</span><span id="read_csv-32"><a href="#read_csv-32"><span class="linenos">32</span></a><span class="sd">    ------</span>
+</span><span id="read_csv-33"><a href="#read_csv-33"><span class="linenos">33</span></a><span class="sd">    ValueError</span>
+</span><span id="read_csv-34"><a href="#read_csv-34"><span class="linenos">34</span></a><span class="sd">        if invalid numeric value is provied in any row of the input data file</span>
+</span><span id="read_csv-35"><a href="#read_csv-35"><span class="linenos">35</span></a><span class="sd">    """</span>
+</span><span id="read_csv-36"><a href="#read_csv-36"><span class="linenos">36</span></a>    <span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+</span><span id="read_csv-37"><a href="#read_csv-37"><span class="linenos">37</span></a>        <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+</span><span id="read_csv-38"><a href="#read_csv-38"><span class="linenos">38</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="p">{</span><span class="s2">"red"</span><span class="p">,</span> <span class="s2">"nir"</span><span class="p">,</span> <span class="s2">"quality"</span><span class="p">}</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">fieldnames</span> <span class="ow">or</span> <span class="p">[]):</span>
+</span><span id="read_csv-39"><a href="#read_csv-39"><span class="linenos">39</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"CSV requires red,nir,quality columns"</span><span class="p">)</span>
+</span><span id="read_csv-40"><a href="#read_csv-40"><span class="linenos">40</span></a>        <span class="n">red</span><span class="p">,</span> <span class="n">nir</span><span class="p">,</span> <span class="n">quality</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="p">[]</span>
+</span><span id="read_csv-41"><a href="#read_csv-41"><span class="linenos">41</span></a>        <span class="k">for</span> <span class="n">row_number</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">reader</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+</span><span id="read_csv-42"><a href="#read_csv-42"><span class="linenos">42</span></a>            <span class="k">try</span><span class="p">:</span>
+</span><span id="read_csv-43"><a href="#read_csv-43"><span class="linenos">43</span></a>                <span class="n">red</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"red"</span><span class="p">]))</span>
+</span><span id="read_csv-44"><a href="#read_csv-44"><span class="linenos">44</span></a>                <span class="n">nir</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"nir"</span><span class="p">]))</span>
+</span><span id="read_csv-45"><a href="#read_csv-45"><span class="linenos">45</span></a>                <span class="n">quality</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"quality"</span><span class="p">]))</span>
+</span><span id="read_csv-46"><a href="#read_csv-46"><span class="linenos">46</span></a>            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="read_csv-47"><a href="#read_csv-47"><span class="linenos">47</span></a>                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="read_csv-48"><a href="#read_csv-48"><span class="linenos">48</span></a>                    <span class="sa">f</span><span class="s2">"invalid numeric value on CSV row </span><span class="si">{</span><span class="n">row_number</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="read_csv-49"><a href="#read_csv-49"><span class="linenos">49</span></a>                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span>
+</span><span id="read_csv-50"><a href="#read_csv-50"><span class="linenos">50</span></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">red</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">nir</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Read red,nir,quality columns; additional columns such as id are allowed.</p>
+
+<h6 id="parameters">Parameters</h6>
+
+<ul>
+<li><strong>path</strong> (Path):
+path to input data file</li>
+</ul>
+
+<h6 id="returns">Returns</h6>
+
+<ul>
+<li><strong>red</strong> (np.array):
+array of red photon count of pixel for each observation provided in 
+input data set</li>
+<li><strong>nir</strong> (np.array):
+array of near infra red photon count of pixel for each observation provided in 
+input data set</li>
+<li><strong>quality</strong> (np.array):
+array of quality indicator of pixel for each observation provided in 
+input data set</li>
+</ul>
+
+<h6 id="raises">Raises</h6>
+
+<ul>
+<li><strong>ValueError</strong>: if invalid numeric value is provied in any row of the input data file</li>
+</ul>
+</div>
+
+
+                </section>
+                <section id="main">
+                            <input id="main-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">main</span><span class="signature pdoc-code condensed">(<span class="param"><span class="n">argv</span><span class="o">=</span><span class="kc">None</span></span><span class="return-annotation">):</span></span>
+
+                <label class="view-source-button" for="main-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#main"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="main-20"><a href="#main-20"><span class="linenos">20</span></a><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+</span><span id="main-21"><a href="#main-21"><span class="linenos">21</span></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="main-22"><a href="#main-22"><span class="linenos">22</span></a><span class="sd">    Read .csv data from input path and write a report on observed ndvi values</span>
+</span><span id="main-23"><a href="#main-23"><span class="linenos">23</span></a><span class="sd">    to output path.</span>
+</span><span id="main-24"><a href="#main-24"><span class="linenos">24</span></a><span class="sd">    </span>
+</span><span id="main-25"><a href="#main-25"><span class="linenos">25</span></a><span class="sd">    Parameters</span>
+</span><span id="main-26"><a href="#main-26"><span class="linenos">26</span></a><span class="sd">    ----------</span>
+</span><span id="main-27"><a href="#main-27"><span class="linenos">27</span></a><span class="sd">    input : Path</span>
+</span><span id="main-28"><a href="#main-28"><span class="linenos">28</span></a><span class="sd">        path to input .csv data</span>
+</span><span id="main-29"><a href="#main-29"><span class="linenos">29</span></a><span class="sd">    output : Path</span>
+</span><span id="main-30"><a href="#main-30"><span class="linenos">30</span></a><span class="sd">        path to destination location for storing generated report</span>
+</span><span id="main-31"><a href="#main-31"><span class="linenos">31</span></a><span class="sd">    verbose : bool</span>
+</span><span id="main-32"><a href="#main-32"><span class="linenos">32</span></a><span class="sd">        flag indicating whether generated output should be stored</span>
+</span><span id="main-33"><a href="#main-33"><span class="linenos">33</span></a><span class="sd">        </span>
+</span><span id="main-34"><a href="#main-34"><span class="linenos">34</span></a><span class="sd">    Returns</span>
+</span><span id="main-35"><a href="#main-35"><span class="linenos">35</span></a><span class="sd">    -------</span>
+</span><span id="main-36"><a href="#main-36"><span class="linenos">36</span></a><span class="sd">    0</span>
+</span><span id="main-37"><a href="#main-37"><span class="linenos">37</span></a><span class="sd">    </span>
+</span><span id="main-38"><a href="#main-38"><span class="linenos">38</span></a><span class="sd">    Raises</span>
+</span><span id="main-39"><a href="#main-39"><span class="linenos">39</span></a><span class="sd">    ------</span>
+</span><span id="main-40"><a href="#main-40"><span class="linenos">40</span></a><span class="sd">    ValueError </span>
+</span><span id="main-41"><a href="#main-41"><span class="linenos">41</span></a><span class="sd">        if provided data set contains 0 valid observations</span>
+</span><span id="main-42"><a href="#main-42"><span class="linenos">42</span></a><span class="sd">        </span>
+</span><span id="main-43"><a href="#main-43"><span class="linenos">43</span></a><span class="sd">    """</span>
+</span><span id="main-44"><a href="#main-44"><span class="linenos">44</span></a>    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Summarize synthetic reflectance CSV"</span><span class="p">)</span>
+</span><span id="main-45"><a href="#main-45"><span class="linenos">45</span></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"input"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">)</span>
+</span><span id="main-46"><a href="#main-46"><span class="linenos">46</span></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--output"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="main-47"><a href="#main-47"><span class="linenos">47</span></a>    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--verbose"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">)</span>
+</span><span id="main-48"><a href="#main-48"><span class="linenos">48</span></a>    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+</span><span id="main-49"><a href="#main-49"><span class="linenos">49</span></a>    <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
+</span><span id="main-50"><a href="#main-50"><span class="linenos">50</span></a>        <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">verbose</span> <span class="k">else</span> <span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
+</span><span id="main-51"><a href="#main-51"><span class="linenos">51</span></a>        <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">%(levelname)s</span><span class="s2">: </span><span class="si">%(message)s</span><span class="s2">"</span><span class="p">,</span>
+</span><span id="main-52"><a href="#main-52"><span class="linenos">52</span></a>    <span class="p">)</span>
+</span><span id="main-53"><a href="#main-53"><span class="linenos">53</span></a>    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">==</span> <span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+</span><span id="main-54"><a href="#main-54"><span class="linenos">54</span></a>        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"input and output paths must differ"</span><span class="p">)</span>
+</span><span id="main-55"><a href="#main-55"><span class="linenos">55</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="main-56"><a href="#main-56"><span class="linenos">56</span></a>        <span class="n">red</span><span class="p">,</span> <span class="n">nir</span><span class="p">,</span> <span class="n">quality</span> <span class="o">=</span> <span class="n">read_csv</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span>
+</span><span id="main-57"><a href="#main-57"><span class="linenos">57</span></a>        <span class="n">values</span> <span class="o">=</span> <span class="n">ndvi</span><span class="p">(</span><span class="n">red</span><span class="p">,</span> <span class="n">nir</span><span class="p">,</span> <span class="n">quality</span><span class="p">)</span>
+</span><span id="main-58"><a href="#main-58"><span class="linenos">58</span></a>        <span class="n">report</span> <span class="o">=</span> <span class="n">summarize</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+</span><span id="main-59"><a href="#main-59"><span class="linenos">59</span></a>        <span class="k">if</span> <span class="n">report</span><span class="p">[</span><span class="s2">"n_valid"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="main-60"><a href="#main-60"><span class="linenos">60</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"need at least 1 valid observations"</span><span class="p">)</span>
+</span><span id="main-61"><a href="#main-61"><span class="linenos">61</span></a>        <span class="n">report</span><span class="p">[</span><span class="s2">"input_sha256"</span><span class="p">]</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+</span><span id="main-62"><a href="#main-62"><span class="linenos">62</span></a>        <span class="n">report</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="main-63"><a href="#main-63"><span class="linenos">63</span></a>            <span class="s2">"python"</span><span class="p">:</span> <span class="n">platform</span><span class="o">.</span><span class="n">python_version</span><span class="p">(),</span>
+</span><span id="main-64"><a href="#main-64"><span class="linenos">64</span></a>            <span class="s2">"numpy"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+</span><span id="main-65"><a href="#main-65"><span class="linenos">65</span></a>            <span class="s2">"fieldcheck"</span><span class="p">:</span> <span class="n">version</span><span class="p">(</span><span class="s2">"fieldcheck-workshop"</span><span class="p">),</span>
+</span><span id="main-66"><a href="#main-66"><span class="linenos">66</span></a>        <span class="p">}</span>
+</span><span id="main-67"><a href="#main-67"><span class="linenos">67</span></a>        <span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="main-68"><a href="#main-68"><span class="linenos">68</span></a>        <span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">report</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">allow_nan</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="main-69"><a href="#main-69"><span class="linenos">69</span></a>    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+</span><span id="main-70"><a href="#main-70"><span class="linenos">70</span></a>        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"</span><span class="si">%s</span><span class="s2">"</span><span class="p">,</span> <span class="n">exc</span><span class="p">)</span>
+</span><span id="main-71"><a href="#main-71"><span class="linenos">71</span></a>        <span class="k">return</span> <span class="mi">2</span>
+</span><span id="main-72"><a href="#main-72"><span class="linenos">72</span></a>    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+</span><span id="main-73"><a href="#main-73"><span class="linenos">73</span></a>        <span class="s2">"Wrote </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2"> valid)"</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="n">report</span><span class="p">[</span><span class="s2">"n_valid"</span><span class="p">],</span> <span class="n">report</span><span class="p">[</span><span class="s2">"n_total"</span><span class="p">]</span>
+</span><span id="main-74"><a href="#main-74"><span class="linenos">74</span></a>    <span class="p">)</span>
+</span><span id="main-75"><a href="#main-75"><span class="linenos">75</span></a>    <span class="k">return</span> <span class="mi">0</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Read .csv data from input path and write a report on observed ndvi values
+to output path.</p>
+
+<h6 id="parameters">Parameters</h6>
+
+<ul>
+<li><strong>input</strong> (Path):
+path to input .csv data</li>
+<li><strong>output</strong> (Path):
+path to destination location for storing generated report</li>
+<li><strong>verbose</strong> (bool):
+flag indicating whether generated output should be stored</li>
+</ul>
+
+<h6 id="returns">Returns</h6>
+
+<ul>
+<li><strong>0</strong></li>
+</ul>
+
+<h6 id="raises">Raises</h6>
+
+<ul>
+<li><strong>ValueError</strong>: if provided data set contains 0 valid observations</li>
 </ul>
 </div>
 
