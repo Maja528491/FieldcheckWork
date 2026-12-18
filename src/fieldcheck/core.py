@@ -61,6 +61,7 @@ def summarize(values, debug_flag = False):
         breakpoint()
             
     n_total = len(values)
+    # valid_values = [v for v in valid_values if v!=0] # to introduce intentional error
     n_valid = int(sum(~np.isnan(value) for value in valid_values))
     logger.info(f'{n_total} values provided. {n_valid} values are valid. {n_total - n_valid} counts are excluded.')
     if len(valid_values) == 0:
