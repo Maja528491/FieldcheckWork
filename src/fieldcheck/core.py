@@ -14,7 +14,30 @@ logger.info("Summarized %d jobs", 3)
 
 
 def ndvi_value(red, nir, quality):
-    """Lab 2: extract the script's calculation for one observation."""
+    """
+    NDVI calculation for one observation. Calculates ndvi from nir and red 
+    value, given the quality is 0.
+    
+    Parameters
+    ----------
+    red : float
+        red photon count of pixel
+    nir : float
+        near infrared photon count of pixel
+    quality : int
+        quality indicator for pixel
+    
+    Returns
+    -------
+    ndvi : float
+        ndvi value of pixel
+        
+    Raises
+    ------
+    ValueError
+        if quality is not 0 or 1
+    
+    """
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
     if quality not in [0, 1]:
@@ -30,7 +53,30 @@ def ndvi_value(red, nir, quality):
 
 
 def ndvi(red, nir, quality):
-    """Supplied wrapper: apply the scalar function to equally shaped 1-D inputs."""
+    """
+    NDVI calculation for a series of observation. Calculates ndvi from nir and red 
+    values.
+    
+    Parameters
+    ----------
+    red : list of floats
+        red photon counts of pixel for each observation
+    nir : list of floats
+        near infrared photon counts of pixel for each observation
+    quality : list of int
+        quality indicator for pixel for each observation
+    
+    Returns
+    -------
+    ndvi : list of floats
+        ndvi value of pixel for each observation
+        
+    Raises
+    ------
+    ValueError
+        if either quality entry is not 0 or 1
+    
+    """
     red = np.asarray(red, dtype=float)
     nir = np.asarray(nir, dtype=float)
     quality = np.asarray(quality)
@@ -43,7 +89,28 @@ def ndvi(red, nir, quality):
 
 
 def summarize(values, debug_flag=False):
-    """Lab 2: extract the script's filtering, counting, and mean calculation."""
+    """
+    Calculate ndvi summary report for a series of observations.
+    
+    Parameters
+    ----------
+    values : list of float
+        list of ndvi values for a series of observations
+    debug_flag : bool
+        set to True if function is run in debugging mode
+        
+    Returns
+    -------
+    results : dict
+        result dictionary containing the total amount of observations (n_total),
+        the amount of valid (non-NaN ndvi) observations (n_valid), and the 
+        mean ndvi value (mean_ndvi)
+        
+    Raises
+    ------
+    ValueError
+        if values array / list is not 1-dimensional
+    """
     if debug_flag:
         breakpoint()
     values = np.asarray(values, dtype=float)

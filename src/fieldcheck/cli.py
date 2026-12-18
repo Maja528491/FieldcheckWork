@@ -17,6 +17,29 @@ logger = logging.getLogger(__name__)
 
 
 def main(argv=None):
+    """
+    Read .csv data from input path and write a report on observed ndvi values
+    to output path.
+    
+    Parameters
+    ----------
+    input : Path
+        path to input .csv data
+    output : Path
+        path to destination location for storing generated report
+    verbose : bool
+        flag indicating whether generated output should be stored
+        
+    Returns
+    -------
+    0
+    
+    Raises
+    ------
+    ValueError 
+        if provided data set contains 0 valid observations
+        
+    """
     parser = argparse.ArgumentParser(description="Summarize synthetic reflectance CSV")
     parser.add_argument("input", type=Path)
     parser.add_argument("--output", type=Path, required=True)
