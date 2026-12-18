@@ -6,22 +6,23 @@ import math
 import numpy as np
 
 logging.basicConfig(
-    level = logging.INFO,
+    level=logging.INFO,
     format="%(levelname)s: %(message)s",
-    )
+)
 logger = logging.getLogger(__name__)
 logger.info("Summarized %d jobs", 3)
+
 
 def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation."""
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
     if quality not in [0, 1]:
-        raise ValueError('quality parameter must be 0 or 1')
+        raise ValueError("quality parameter must be 0 or 1")
     if red + nir == 0:
         value = float("nan")
     # additional queries
-    elif (quality != 0 or (not 0 <= red <= 1) or (not 0 <= nir <= 1)):
+    elif quality != 0 or (not 0 <= red <= 1) or (not 0 <= nir <= 1):
         value = float("nan")
     else:
         value = (nir - red) / (nir + red)
@@ -41,7 +42,7 @@ def ndvi(red, nir, quality):
     return np.array(result, dtype=float)
 
 
-def summarize(values, debug_flag = False):
+def summarize(values, debug_flag=False):
     """Lab 2: extract the script's filtering, counting, and mean calculation."""
     if debug_flag:
         breakpoint()
@@ -53,25 +54,26 @@ def summarize(values, debug_flag = False):
     # Move the finite-value loop and summary calculations here.
     # Return n_total, n_valid, and mean_ndvi in a dictionary.
     # Use None for an empty mean so the supplied CLI can reject that analysis.
-    
+
     valid_values = []
     for value in values:
         if math.isfinite(value):
             valid_values.append(value)
-            
+
     if debug_flag:
         breakpoint()
-            
+
     n_total = len(values)
     # valid_values = [v for v in valid_values if v!=0] # to introduce intentional error
     n_valid = int(sum(~np.isnan(value) for value in valid_values))
-    logger.info(f'{n_total} values provided. {n_valid} values are valid. {n_total - n_valid} counts are excluded.')
+    logger.info(
+        f"{n_total} values provided. {n_valid} values are valid. {n_total - n_valid} counts are excluded."
+    )
     if len(valid_values) == 0:
         mean_ndvi = None
     else:
         mean_ndvi = sum(valid_values) / len(valid_values)
-        
-    #results = {'n_total': n_total, 'n_valid': n_valid, 'mean_ndvi': mean_ndvi}
-    results = {'n_total': n_total, 'n_valid': n_valid, 'mean_ndvi': mean_ndvi}
-    return results
 
+    # results = {'n_total': n_total, 'n_valid': n_valid, 'mean_ndvi': mean_ndvi}
+    results = {"n_total": n_total, "n_valid": n_valid, "mean_ndvi": mean_ndvi}
+    return results
