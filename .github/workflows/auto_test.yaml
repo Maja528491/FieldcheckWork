@@ -1,7 +1,7 @@
 name: checks
 on: [push, pull_request]
 permissions:
-  contents read
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
