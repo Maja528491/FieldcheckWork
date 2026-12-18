@@ -5,9 +5,11 @@ Created on Thu Dec 17 16:12:36 2026
 @author: grue_mj
 """
 
-import pytest
-from fieldcheck import core, ndvi_value
 import numpy as np
+import pytest
+
+from fieldcheck import ndvi_value
+
 
 def test_tinyrows():
     assert ndvi_value(0.2, 0.6, 0) == pytest.approx(0.5)

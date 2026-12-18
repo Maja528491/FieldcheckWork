@@ -1,8 +1,10 @@
 """Small, readable research-calculation example for the workshop."""
 
-import math
-import numpy as np
 import logging
+import math
+
+import numpy as np
+
 logging.basicConfig(
     level = logging.INFO,
     format="%(levelname)s: %(message)s",
@@ -14,7 +16,7 @@ def ndvi_value(red, nir, quality):
     """Lab 2: extract the script's calculation for one observation."""
     # Move the calculation from archive/analysis.py here; return its value.
     # Preserve its existing numerical behavior for now, including its defects.
-    if not quality in [0, 1]:
+    if quality not in [0, 1]:
         raise ValueError('quality parameter must be 0 or 1')
     if red + nir == 0:
         value = float("nan")

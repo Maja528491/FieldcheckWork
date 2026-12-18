@@ -5,11 +5,13 @@ Created on Fri Dec 18 09:35:42 2026
 @author: grue_mj
 """
 
-from fieldcheck.cli import main as ndvi_report
-from fieldcheck.core import ndvi_value, summarize
+import json
+
 import numpy as np
 import pytest
-import json
+
+from fieldcheck.cli import main as ndvi_report
+from fieldcheck.core import ndvi_value
 
 
 def test_json_report(tmp_path):
